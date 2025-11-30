@@ -1,0 +1,38 @@
+from vex import *
+
+brain=Brain()
+
+brain_inertial = Inertial()
+bumper_7 = Bumper(Ports.PORT7)
+optical_1 = Optical(Ports.PORT1)
+optical_5 = Optical(Ports.PORT5)
+
+optical_1.set_light_power(50, PERCENT)
+optical_5.set_light_power(50, PERCENT)
+
+
+a = []
+
+while True:
+    if bumper_7.pressing():
+        a1 = int(optical_1.hue() < 20 or optical_1.hue() > 300)
+        a2 = int(optical_5.hue() < 20 or optical_5.hue() > 300)
+        a.append(a1 + a2)
+        brain.screen.clear_screen()
+        if len(a) > 2:
+            brain.screen.set_cursor(2, 1)
+            brain.screen.print(a[0:3])
+        if len(a) > 5:
+            brain.screen.set_cursor(3, 1)
+            brain.screen.print(a[3:6])
+        if len(a) > 8:
+            brain.screen.set_cursor(4, 1)
+            brain.screen.print(a[6:9])
+            break
+        else:
+            brain.screen.set_cursor(1, 1)
+            brain.screen.print(a)
+
+
+    wait(150, MSEC)
+    
